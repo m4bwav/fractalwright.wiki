@@ -1,13 +1,17 @@
 ![fractalwright banner](https://raw.githubusercontent.com/m4bwav/fractalwright/main/.github/images/banner.jpg)
 
-fractalwright is a plugin for AI coding agents that renders, explains and measures fractals. Its script, `fw.py`, renders in float64 with NumPy and writes a recipe JSON next to every PNG, so any picture can be redrawn exactly.
+fractalwright is a plugin for AI coding agents that renders, animates, explains and measures fractals. Its script, `fw.py`, renders in float64 with NumPy (perturbation for deep zooms) and writes a recipe JSON next to every picture and video, so any of them can be redrawn exactly.
 
-It is early. Version 0.1.0 has not been released: stills and measuring work and have tests, and the eval suite, video, the browser page, audio visuals and 3D are still to come.
+Version 0.2.0 covers stills and deep zooms, measuring and identifying, zoom, morph and loop videos with a flash check and an optional AI styling pass, music videos from a song, a browser explorer, flames, L-systems, attractors, IFS, fractal interpolation, terrain, the non-fractal neighbours (reaction-diffusion, automata, tilings, Kleinian limit sets) and 3D fractals in the browser.
 
 ## Pages
 
 - [Getting started](Getting-Started): install, check the setup, first render.
-- [Commands](Commands): every `fw.py` command with real output.
+- [Commands](Commands): stills, deep zoom, palettes, sheets, measuring and identifying.
+- [Video and audio](Video-and-Audio): zoom, morph and loop videos, the AI styling pass, the flash check, music videos.
+- [Explorer](Explorer): the browser page, share links and the browser render route.
+- [Generative](Generative): flames, L-systems, attractors, IFS, fractal interpolation, terrain.
+- [Neighbours and 3D](Neighbours-and-3D): reaction-diffusion, automata, tilings, Kleinian sets, 3D fractals.
 - [Recipe format](Recipe-Format): the JSON that redraws a picture.
 - [Works with](Works-With): the other plugins it hands files to.
 - [FAQ](FAQ): why a dimension reads low, and other questions.

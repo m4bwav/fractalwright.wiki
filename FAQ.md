@@ -12,12 +12,12 @@ No. Pixel counting at 512 px and 10 000 iterations gave 1.5071 against the refer
 
 ## Why float64 and not the GPU?
 
-In the benchmark behind the design, float32 already failed at a view width of 1e-4. NumPy float64 is the reference; GPU and browser routes are optional accelerators that are not wired up yet.
+In the benchmark behind the design, float32 already failed at a view width of 1e-4. NumPy float64 is the reference. The browser route (`render --route browser`, the explorer) is a float32 accelerator that hands views too deep for it back to NumPy; past float64's own limit, Mandelbrot and Julia go to perturbation (`render --deep`).
 
 ## Does it use AI to draw fractals?
 
-No. Renders are exact math. An AI pass (restyle, upscale, video) is an optional hand-over to comfyui-gen, recorded in the recipe's `ai_pass` field.
+Stills are exact math. Videos get an AI styling pass by default when a local ComfyUI answers; it is written as a second video marked `interpreted`, next to the exact one, which is always kept. `--no-ai` skips it. See [Video and audio](Video-and-Audio#the-ai-styling-pass).
 
-## When is the first release?
+## Will a video trigger seizures?
 
-When the eval suite is written. There is no tag yet.
+Every video is checked against the WCAG general and red flash thresholds before it is reported, and `audio` damps flashes as it renders. A failing video exits 4 and is not shipped. The check is a threshold rule, not a medical guarantee.

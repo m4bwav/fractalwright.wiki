@@ -4,6 +4,10 @@ Using it
 
 - [Getting started](Getting-Started)
 - [Commands](Commands)
+- [Video and audio](Video-and-Audio)
+- [Explorer](Explorer)
+- [Generative](Generative)
+- [Neighbours and 3D](Neighbours-and-3D)
 - [Recipe format](Recipe-Format)
 - [Works with](Works-With)
 - [FAQ](FAQ)

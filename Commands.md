@@ -1,8 +1,29 @@
-All commands run as `python scripts/fw.py <command>`. Outputs below come from a run on 2026-11-14 on Windows with Python 3.14 and NumPy 2.5.
+All commands run as `python scripts/fw.py <command>` from the repository root. Outputs below come from a run on 2026-11-14 on Windows with Python 3.14.6 and NumPy 2.5.2, with `FW_COMFY_HOSTS=""` so no GPU was used. Every command that draws something writes a recipe JSON next to the picture.
+
+This page covers stills, measuring and identifying. The rest:
+
+- [Video and audio](Video-and-Audio): `zoom`, `morph`, `loop`, `flashcheck`, `audio`.
+- [Explorer](Explorer): `serve`, `export`, `render --route browser`.
+- [Generative](Generative): `flame`, `lsystem`, `attractor`, `ifs`, `attractor-search`, `fif`, `terrain`.
+- [Neighbours and 3D](Neighbours-and-3D): `rd`, `ca`, `tiling`, `kleinian`, `3d`.
 
 ## doctor
 
-Probes Python, NumPy, Pillow, moderngl, Playwright with a browser, and ffmpeg, and says what each is for.
+```sh
+python fw.py doctor
+```
+
+<!-- outputs: skip (excerpt: two machine-specific lines left out) -->
+```text
+python      3.14.6                                   required (3.9+)
+numpy       2.5.2                                    core: render, measure (pure Python fallback for small renders)
+Pillow      12.3.0                                   optional: measure on image files (PNG writing is built in)
+moderngl    missing                                  optional accelerator: float64 GLSL stills (not wired yet)
+browser     msedge                                   for the playwright route
+3d          browser route only                       fw.py 3d needs the playwright route above; no NumPy fallback for 3D
+```
+
+The Playwright line names the browser and GPU it found, and the ffmpeg line gives its path; both are left out above. ffmpeg is needed by every video command and by `audio`.
 
 ## explain
 
@@ -32,6 +53,19 @@ python fw.py render kronecker-carpet -o carpet.png
 wrote carpet.png and carpet.json
 ```
 
+Deep zoom: past a view width of about 1e-12, or with `--deep`, Mandelbrot and quadratic Julia recipes render by perturbation (a high-precision reference orbit, float64 deltas, rebasing). A view at width 1e-20:
+
+```sh
+python fw.py render deep.json -o deep.png --size 160x90 --deep
+```
+
+```text
+deep: rebased 14400 pixels
+wrote deep.png and deep.json
+```
+
+Other families stop at float64's limit, about 1e-13, rather than render noise.
+
 ## palette
 
 ```sh
@@ -44,6 +78,26 @@ fire     cosine
 ocean    cosine
 ultra    stops
 grey     stops
+```
+
+```sh
+python fw.py palette fire -o fire.png
+```
+
+```text
+wrote fire.png
+```
+
+## sheet
+
+A labelled contact sheet over palettes, or over one parameter with `--vary params.max_iter --values 100,300,1000` (complex values as `re:im`). It also writes a JSON with each tile's recipe.
+
+```sh
+python fw.py sheet julia-rabbit --palettes classic,fire,ocean -o sheet.png --tile 120x68
+```
+
+```text
+wrote sheet.png (3 tiles) and sheet.json
 ```
 
 ## measure
@@ -108,10 +162,20 @@ error: 0.0005
 
 ## identify
 
-Takes a preset, recipe, image, or `--c re,im` for a Julia parameter.
+Takes a preset, recipe, image, or `--c re,im` for a Julia parameter. It reports hand-built features and never names a fractal from its dimension.
 
 ```sh
 python fw.py identify julia-dendrite
+```
+
+```text
+identify: v1
+features: {'family': 'escape-time', 'formula': 'julia', 'julia_connected': True}
+hints: ['connected Julia set: the orbit of 0 stays bounded, so c is in the Mandelbrot set']
+```
+
+```sh
+python fw.py identify --c -0.12,0.75
 ```
 
 ```text

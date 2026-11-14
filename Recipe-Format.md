@@ -25,6 +25,6 @@ Every render writes a recipe next to its PNG. Feeding the recipe back to `fw.py 
 - `size.supersample`: samples per pixel side.
 - `palette`: `cosine` (a + b cos(2 pi (c t + d))) or `stops` (colour stops).
 - `render`: the route and precision used. float64 NumPy is the reference route.
-- `ai_pass`: null for an exact render. An AI restyle is meant to be recorded here, so an interpreted picture is never mistaken for an exact one.
+- `ai_pass`: null for an exact render. A video's AI styling pass writes its own recipe with `ai_pass` filled in and marked `interpreted`, so an interpreted picture is never mistaken for an exact one.
 
 The repository's banner and social image have their recipes beside them in `.github/images/`.

@@ -14,4 +14,4 @@ Every partner is optional and every pairing goes through files on disk.
 | [readwright](https://github.com/m4bwav/readwright) | Reads fractal books a chapter at a time, to check formulas against the source. |
 | [chartwright](https://github.com/m4bwav/chartwright) | Plots the log-log box counts behind a dimension, so the fit range can be seen. |
 
-Most of these hand-overs come with the planned video, audio and 3D work. Today the files exist (PNG, recipe JSON, `measure --json`) and a partner reads them when an agent passes them on.
+`audio` calls musicwright's `mw.py envelopes` when an installed musicwright has it, and the AI styling pass talks to a local ComfyUI directly. The other hand-overs go through files (PNG, mp4, recipe JSON, `measure --json`) that an agent passes on.

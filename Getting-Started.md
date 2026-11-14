@@ -11,7 +11,7 @@ Other agents can read `skills/fractalwright/SKILL.md` and run `scripts/fw.py` fr
 
 ## Needs
 
-Python 3.9 or later and NumPy. Pillow is optional and lets `measure` read image files. Without NumPy a slow pure Python fallback renders small pictures. moderngl, Playwright and ffmpeg are reported by `doctor` but are not used yet.
+Python 3.9 or later and NumPy. Pillow is optional and lets `measure` read image files. Without NumPy a slow pure Python fallback renders small pictures. ffmpeg is needed for video and audio. Playwright with Edge or Chrome is needed for the explorer's browser route and for 3D. moderngl is reported by `doctor` but not used yet.
 
 ## Check the setup
 
@@ -35,4 +35,4 @@ wrote seahorse.png and seahorse.json
 
 ## Next
 
-[Commands](Commands) lists the rest: `explain`, `measure`, `identify`, `palette`.
+[Commands](Commands) covers stills and measuring; [Video and audio](Video-and-Audio), [Explorer](Explorer), [Generative](Generative) and [Neighbours and 3D](Neighbours-and-3D) cover the rest.
