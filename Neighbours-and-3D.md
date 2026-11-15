@@ -138,3 +138,30 @@ python fw.py 3d mesh mandelbulb -o bulb.stl --res 64 --size-mm 40
 wrote bulb.stl and bulb.json: 32628 triangles, [40.0, 39.78, 39.87] mm, watertight, 1 shell(s), engine skimage, 0.5 s
 ```
 
+Since 0.9.0, `--wall-mm X` thickens thin parts so printed walls reach X mm: it meshes the offset surface where the distance estimate equals X/2 at print scale. A Mandelbulb at 60 mm with `--wall-mm 0.9` passed polywright's `print-fdm` check, with the share of surface under 0.9 mm down from 2.68% to 0.11%.
+
+```sh
+python fw.py 3d mesh mandelbulb -o wall.stl --res 64 --size-mm 40 --wall-mm 0.9
+```
+
+<!-- outputs: skip (render time varies per run) -->
+```text
+wrote wall.stl and wall.json: 32280 triangles, [40.0, 39.82, 39.89] mm, watertight, 1 shell(s), engine skimage, 0.5 s
+```
+
+### Multi-colour 3MF
+
+Since 0.10.0, an `-o` ending in `.3mf` writes a multi-colour 3MF coloured by the orbit trap, with the STL beside it. `--colors N` sets the number of filaments (default 4, at most 8); the surface is split into N bins of equal area. `--palette` takes comma-separated hex colours (default white, black, red, blue, ...). The file carries a materials colour group and Bambu `paint_color` attributes. Mandelbulb and Menger 3MFs pass polywright's `pw.py check --target print-fdm`.
+
+```sh
+python fw.py 3d mesh mandelbulb -o bulb.3mf --res 64 --size-mm 40 --colors 3 --palette "#ffffff,#202020,#d03020"
+```
+
+<!-- outputs: skip (render time varies per run) -->
+```text
+wrote bulb.3mf: 3 colours ['#ffffff', '#202020', '#d03020'], surface shares [0.333, 0.333, 0.333], triangles match STL: True
+wrote bulb.stl and bulb.json: 32628 triangles, [40.0, 39.78, 39.87] mm, watertight, 1 shell(s), engine skimage, 0.5 s
+```
+
+`--palette` does not check its values: a palette name such as `fire` is taken as one colour, and the file gets one colour.
+

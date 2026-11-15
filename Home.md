@@ -2,7 +2,7 @@
 
 fractalwright is a plugin for AI coding agents that renders, animates, explains and measures fractals. Its script, `fw.py`, renders in float64 with NumPy (perturbation for deep zooms) and writes a recipe JSON next to every picture and video, so any of them can be redrawn exactly.
 
-Version 0.8.0 covers stills and deep zooms (on the CPU, or on the GPU with double-float perturbation), measuring and identifying, zoom, morph and loop videos with a flash check and an opt-in AI styling pass (`--ai`), music videos from a song, a browser explorer, flames, L-systems, attractors, IFS, fractal interpolation, terrain, the non-fractal neighbours (reaction-diffusion, automata, tilings, Kleinian limit sets) and 3D fractals in the browser, path traced by default, and printable STL meshes of them.
+Version 0.11.0 covers stills and deep zooms (on the CPU, or on the GPU with double-float perturbation), measuring and identifying, zoom, morph and loop videos with a flash check and an opt-in AI styling pass (`--ai`), music videos from a song, a browser explorer, flames, L-systems, attractors, IFS, fractal interpolation, terrain, the non-fractal neighbours (reaction-diffusion, automata, tilings, Kleinian limit sets) and 3D fractals in the browser, path traced by default, and printable STL or multi-colour 3MF meshes of them.
 
 ## Pages
 

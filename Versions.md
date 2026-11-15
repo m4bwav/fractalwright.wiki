@@ -1,4 +1,18 @@
-Current version: **0.8.0** (2026-11-15). `python fw.py --version` prints it. Full history in the [CHANGELOG](https://github.com/m4bwav/fractalwright/blob/main/CHANGELOG.md).
+Current version: **0.11.0** (2026-11-15). `python fw.py --version` prints it. Full history in the [CHANGELOG](https://github.com/m4bwav/fractalwright/blob/main/CHANGELOG.md).
+
+## 0.11.0
+
+- Explorer: progressive preview from the last orbit while a deep `/orbit` request is pending; stale requests are aborted (see [Explorer](Explorer)).
+
+## 0.10.0
+
+- `fw.py 3d mesh -o x.3mf --colors N --palette ...`: multi-colour 3MF coloured by the orbit trap (see [Neighbours and 3D](Neighbours-and-3D#multi-colour-3mf)).
+
+## 0.9.0
+
+- `fw.py 3d mesh --wall-mm X`: thickens thin parts to X mm walls (see [Neighbours and 3D](Neighbours-and-3D#printable-mesh)).
+
+Upgrading from 0.8.0: nothing changes unless the new flags are used.
 
 ## 0.8.0
 
