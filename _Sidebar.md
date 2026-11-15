@@ -11,7 +11,7 @@ Using it
 - [Recipe format](Recipe-Format)
 - [Works with](Works-With)
 - [FAQ](FAQ)
-- [Versions](Versions) (0.5.1)
+- [Versions](Versions) (0.8.0)
 
 Contributing
 

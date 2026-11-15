@@ -11,10 +11,10 @@ python fw.py zoom seahorse --to-width 0.001 -o zoom.mp4 --size 160x90 --fps 12 -
 ```text
 wrote zoom.mp4, zoom.json and 12 frames
 note: AI styling off (default; --ai to turn on): exact video
-flashcheck: 1 swings/s (limit 3) pass
+flashcheck: pass (flashing together: 10% general, 0% red of a 10-degree field, limit 25%; whole-frame 1 swings/s)
 ```
 
-Deep zooms render much faster on the GPU with `--route browser` (since 0.3.0; double-float deltas since 0.5.0, `--gpu-precision float32` for the older shader). See [Explorer](Explorer#gpu-deep-zoom-render---route-browser) for how exact it is.
+For Mandelbrot deep zooms on the CPU, `render --deep --series` (since 0.7.0, opt-in) adds series approximation to perturbation: it skips the first iterations, probe-checked against plain perturbation. Deep zooms render much faster on the GPU with `--route browser` (since 0.3.0; double-float deltas since 0.5.0, `--gpu-precision float32` for the older shader). See [Explorer](Explorer#gpu-deep-zoom-render---route-browser) for how exact it is.
 
 ```sh
 python fw.py zoom seahorse --to-width 1e-14 -o gzoom.mp4 --size 160x90 --fps 6 --duration 1 --route browser
@@ -23,7 +23,7 @@ python fw.py zoom seahorse --to-width 1e-14 -o gzoom.mp4 --size 160x90 --fps 6 -
 ```text
 wrote gzoom.mp4, gzoom.json and 6 frames
 note: AI styling off (default; --ai to turn on): exact video
-flashcheck: 1 swings/s (limit 3) pass
+flashcheck: pass (flashing together: 0% general, 0% red of a 10-degree field, limit 25%; whole-frame 1 swings/s)
 ```
 
 ## morph
@@ -37,7 +37,7 @@ python fw.py morph julia-rabbit --path "-0.12,0.75;-0.8,0.156" -o morph.mp4 --si
 ```text
 wrote morph.mp4, morph.json and 12 frames
 note: AI styling off (default; --ai to turn on): exact video
-flashcheck: 2 swings/s (limit 3) pass
+flashcheck: pass (flashing together: 0% general, 0% red of a 10-degree field, limit 25%; whole-frame 2 swings/s)
 ```
 
 ## loop
@@ -51,7 +51,7 @@ python fw.py loop julia-rabbit --circle 0,0,0.7885 -o loop.mp4 --size 160x90 --f
 ```text
 wrote loop.mp4, loop.json and 12 frames
 note: AI styling off (default; --ai to turn on): exact video
-flashcheck: 2 swings/s (limit 3) pass
+flashcheck: pass (flashing together: 0% general, 0% red of a 10-degree field, limit 25%; whole-frame 2 swings/s)
 ```
 
 ## The AI styling pass
@@ -76,7 +76,7 @@ With no host reachable (this run set `FW_COMFY_HOSTS=""`) the run stays exact an
 ```text
 wrote zai.mp4, zai.json and 12 frames
 note: AI styling: no ComfyUI host reachable, exact video kept
-flashcheck: 1 swings/s (limit 3) pass
+flashcheck: pass (flashing together: 10% general, 0% red of a 10-degree field, limit 25%; whole-frame 1 swings/s)
 ```
 
 A denoise outside the range stops the run before rendering (exit 1):
@@ -110,10 +110,19 @@ general_flash_area: 0.0989
 red_flash_area: 0.0000
 area_limit: 0.2500
 max_cell_flashes_per_s: 4.0000
+async_flash_area: 0.0989
+failed_rules: []
 pass: True
 ```
 
-A last `method:` line names the rule. `max_swings_per_s` is the older whole-frame count, kept for reference; `pass` comes from the two area rules. A video that fails is reported, not shipped.
+<!-- outputs: skip (the method line is long; first and last lines shown) -->
+```text
+flashcheck: pass (flashing together: 10% general, 0% red of a 10-degree field, limit 25%; whole-frame 2 swings/s)
+...
+method: WCAG 2.x general and red flash thresholds: per-cell swing walk on a 36x48 grid, ...
+```
+
+Since 0.6.0 the area rule counts only cells that flash together (their swings within one frame of each other); `async_flash_area` reports cells flashing out of step, which is moving detail rather than one flash, and does not fail a video. The verdict line comes first and last, and `failed_rules` names the rule a failing video broke. A last `method:` line names the rule. `max_swings_per_s` is the older whole-frame count, kept for reference. A video that fails is reported, not shipped.
 
 ## audio
 
@@ -131,7 +140,7 @@ wrote song.mp4, song.json and 24 frames
 note: envelopes: musicwright at <path>/mw.py has no usable envelopes command (...); internal fallback
 note: route: numpy
 note: AI styling off (default; --ai to turn on): exact video
-flash limiter damped 0 frames; flashcheck: 1 swings/s (limit 3) pass
+flash limiter damped 0 frames; flashcheck: pass (flashing together: 0% general, 0% red of a 10-degree field, limit 25%; whole-frame 0 swings/s)
 ```
 
 `song.wav` here is a two-second test tone. `fw.py serve` also serves a live page at `/audio` (a file or the microphone, the same mappings and a flash limiter, behind a photosensitivity warning); see [Explorer](Explorer).

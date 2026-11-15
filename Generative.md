@@ -26,7 +26,7 @@ wrote koch.png, koch.svg and koch.json (256 segments)
 
 ## attractor
 
-Strange attractors with density shading: clifford, dejong, icon, icon-3, lorenz. `--params a,b,c,d` overrides the preset; `--search` ranks random Clifford or de Jong sets by Sprott's rule.
+Strange attractors with density shading: clifford, dejong, the symmetric icons icon, icon-3, icon-halloween, icon-clam, icon-streamers and icon-flower (since 0.7.0 every icon preset is checked against Field and Golubitsky's *Symmetry in Chaos*), and the flows lorenz, chen, lu and multiscroll (the last three since 0.7.0). `--params a,b,c,d` overrides the preset; `--search` ranks random Clifford or de Jong sets by Sprott's rule.
 
 ```sh
 python fw.py attractor clifford -o clifford.png
@@ -34,6 +34,16 @@ python fw.py attractor clifford -o clifford.png
 
 ```text
 wrote clifford.png and clifford.json (coverage 0.333)
+```
+
+```sh
+python fw.py attractor icon-flower -o flower.png --size 128x128
+python fw.py attractor chen -o chen.png --size 128x128
+```
+
+```text
+wrote flower.png and flower.json (coverage 0.714)
+wrote chen.png and chen.json (coverage 0.512)
 ```
 
 ## ifs

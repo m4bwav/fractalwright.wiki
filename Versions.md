@@ -1,4 +1,25 @@
-Current version: **0.5.1** (2026-11-14). `python fw.py --version` prints it. Full history in the [CHANGELOG](https://github.com/m4bwav/fractalwright/blob/main/CHANGELOG.md).
+Current version: **0.8.0** (2026-11-15). `python fw.py --version` prints it. Full history in the [CHANGELOG](https://github.com/m4bwav/fractalwright/blob/main/CHANGELOG.md).
+
+## 0.8.0
+
+- `fw.py 3d render` and `3d recipe` with a formula path trace by default at 256 samples. `--pt 0` gives the shadow and ao look; recipe files keep their own setting.
+
+Upgrading from 0.7.x or earlier: 3D renders from a formula look different and take longer. Pass `--pt 0` to get the old look.
+
+## 0.7.0
+
+- Icon attractor presets checked against *Symmetry in Chaos*; four added: icon-halloween, icon-clam, icon-streamers, icon-flower.
+- New flows: chen, lu, multiscroll.
+- `kleinian grandma --method dfs|random`, depth-first by default.
+- `render --deep --series`: opt-in series approximation for Mandelbrot perturbation.
+- Explorer: rotation control (`[` and `]`), stop palettes in the share hash (`ps=`).
+
+Upgrading: `kleinian grandma` images change, since DFS is the new default; pass `--method random` for the old sampling.
+
+## 0.6.0
+
+- `fw.py 3d mesh`: printable STL from a 3D formula (see [Neighbours and 3D](Neighbours-and-3D#printable-mesh)).
+- flashcheck's area rule counts only cells that flash together, and the verdict line names the failed rule. Some videos that failed before on moving detail now pass.
 
 ## 0.5.1
 

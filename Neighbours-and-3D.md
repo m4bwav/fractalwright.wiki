@@ -40,7 +40,7 @@ python fw.py rd mitosis --palette ocean --size 96x96 --video mitosis.mp4 --frame
 
 ```text
 wrote mitosis.mp4, mitosis.json and 24 frames
-flashcheck: 0 swings/s (limit 3) pass
+flashcheck: pass (flashing together: 0% general, 0% red of a 10-degree field, limit 25%; whole-frame 0 swings/s)
 ```
 
 Too few `--steps` for the size leaves the pattern unformed: `--steps 400` at 64x64 printed `B max 0.000`.
@@ -85,12 +85,22 @@ python fw.py kleinian apollonian -o gasket.png
 wrote gasket.png and gasket.json
 ```
 
-## 3D
-
-Sphere-traced distance-estimated fractals in headless Edge: mandelbulb, mandelbox, quatjulia, menger, hybrid. Needs Playwright with a browser; there is no NumPy fallback. `--view whole|close` picks the framing, and `--remedy ao|shadow|fog|trap|dof|aa|camera|all` turns on a look. In blind comparisons shadow, ao and the composed camera helped and fog did not. The recipe it writes has the camera made explicit.
+For `grandma`, `--method dfs|random` (since 0.7.0) picks how the limit set is drawn: `dfs`, the default, is the depth-first word search from *Indra's Pearls*; `random` is the older random inverse iteration (`--points` sets its count).
 
 ```sh
-python fw.py 3d render mandelbulb -o bulb.png
+python fw.py kleinian grandma --method random -o grandma-random.png --size 128
+```
+
+```text
+wrote grandma-random.png and grandma-random.json
+```
+
+## 3D
+
+Sphere-traced distance-estimated fractals in headless Edge: mandelbulb, mandelbox, quatjulia, menger, hybrid. Needs Playwright with a browser; there is no NumPy fallback. `--view whole|close` picks the framing, and `--remedy ao|shadow|fog|trap|dof|aa|camera|all` turns on a look. In blind comparisons shadow, ao and the composed camera helped and fog did not. The recipe it writes has the camera made explicit. Since 0.8.0 `3d render` and `3d recipe` with a formula path trace by default at 256 samples per pixel; `--pt 0` gives the shadow and ao look. A recipe file keeps its own setting.
+
+```sh
+python fw.py 3d render mandelbulb -o bulb.png --pt 0
 ```
 
 <!-- outputs: skip (render time varies per run) -->
@@ -113,4 +123,18 @@ python fw.py 3d render mandelbulb -o pt.png --size 96x96 --pt 16 --bounces 2 --s
 wrote pt.png and pt.json (0.03 s)
 ```
 
-At 512 px, 64 samples take 0.3-0.6 s and 256 samples 0.5-1.8 s.
+At 512 px, 64 samples take 0.3-0.6 s and 256 samples 0.5-1.8 s. The default since 0.8.0 is `--pt 256`; `--pt 0` turns path tracing off.
+
+### Printable mesh
+
+Since 0.6.0, `fw.py 3d mesh <formula>` writes a printable STL: the distance estimate sampled on a grid (`--res`, default 200 per side), marching cubes (scikit-image, or a NumPy fallback with `--engine numpy`), scaled so the longest side is `--size-mm` (default 60). It reports the triangle count, size, whether the mesh is watertight and its shell count, and writes a recipe beside it. Menger defaults to level 3 for printing (`--iter`).
+
+```sh
+python fw.py 3d mesh mandelbulb -o bulb.stl --res 64 --size-mm 40
+```
+
+<!-- outputs: skip (render time varies per run) -->
+```text
+wrote bulb.stl and bulb.json: 32628 triangles, [40.0, 39.78, 39.87] mm, watertight, 1 shell(s), engine skimage, 0.5 s
+```
+
