@@ -14,6 +14,18 @@ note: AI styling off (default; --ai to turn on): exact video
 flashcheck: 1 swings/s (limit 3) pass
 ```
 
+Deep zooms render much faster on the GPU with `--route browser` (since 0.3.0; double-float deltas since 0.5.0, `--gpu-precision float32` for the older shader). See [Explorer](Explorer#gpu-deep-zoom-render---route-browser) for how exact it is.
+
+```sh
+python fw.py zoom seahorse --to-width 1e-14 -o gzoom.mp4 --size 160x90 --fps 6 --duration 1 --route browser
+```
+
+```text
+wrote gzoom.mp4, gzoom.json and 6 frames
+note: AI styling off (default; --ai to turn on): exact video
+flashcheck: 1 swings/s (limit 3) pass
+```
+
 ## morph
 
 Moves a parameter along keyframes: the Julia `c` by default, another one with `--vary`.

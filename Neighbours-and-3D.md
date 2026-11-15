@@ -12,7 +12,17 @@ python fw.py rd coral -o coral.png
 wrote coral.png and coral.json (B max 0.434)
 ```
 
-Options since 0.2.1: `--palette classic|fire|ocean|ultra|grey` colours the B concentration through an fw.py palette (default `grey`, the old look). `--size` takes `WxH`; `--steps` defaults to 5000.
+Options since 0.2.1: `--palette classic|fire|ocean|ultra|grey` colours the B concentration through an fw.py palette (default `grey`, the old look). `--size` takes `WxH`, or since 0.3.0 a single `N` for N x N (a bad size prints a usage message and exits 1); `--steps` defaults to 5000.
+
+```sh
+python fw.py rd mitosis --size 64 -o rd64.png
+```
+
+```text
+wrote rd64.png and rd64.json (B max 0.407)
+```
+
+Small grids can die out: `coral` at 64x64 ends with B max 0.000, so give it 96 or more.
 
 ```sh
 python fw.py rd coral --palette fire --size 96x96 -o coral_fire.png
@@ -89,3 +99,18 @@ wrote bulb.png and bulb.json (0.05 s)
 ```
 
 The time in brackets varies per run. `fw.py 3d recipe ...` prints the recipe without rendering, and `fw.py 3d gate -o DIR` renders every formula with every remedy as contact sheets.
+
+### Path tracing
+
+Since 0.4.0, `--pt N` path traces with N samples per pixel: diffuse surfaces, sky and sun, cosine-weighted bounces (`--bounces`, default 2) and a seeded random generator (`--seed`, default 1). The same seed gives identical pixels, and noise falls as 1/sqrt(N). It replaces the shadow and ao look, and the recipe records `samples`, `bounces` and `seed`.
+
+```sh
+python fw.py 3d render mandelbulb -o pt.png --size 96x96 --pt 16 --bounces 2 --seed 3
+```
+
+<!-- outputs: skip (render time varies per run) -->
+```text
+wrote pt.png and pt.json (0.03 s)
+```
+
+At 512 px, 64 samples take 0.3-0.6 s and 256 samples 0.5-1.8 s.
