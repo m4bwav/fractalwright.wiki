@@ -16,7 +16,7 @@ In the benchmark behind the design, float32 already failed at a view width of 1e
 
 ## Does it use AI to draw fractals?
 
-Stills are exact math. Videos get an AI styling pass by default when a local ComfyUI answers; it is written as a second video marked `interpreted`, next to the exact one, which is always kept. `--no-ai` skips it. See [Video and audio](Video-and-Audio#the-ai-styling-pass).
+Stills are exact math. Videos are exact too unless you pass `--ai` (off by default since 0.2.2). With `--ai` and a local ComfyUI answering, a second video marked `interpreted` is written next to the exact one, which is always kept. See [Video and audio](Video-and-Audio#the-ai-styling-pass).
 
 ## Will a video trigger seizures?
 

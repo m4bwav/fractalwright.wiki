@@ -10,7 +10,7 @@ python fw.py zoom seahorse --to-width 0.001 -o zoom.mp4 --size 160x90 --fps 12 -
 
 ```text
 wrote zoom.mp4, zoom.json and 12 frames
-note: AI styling: no ComfyUI host reachable, exact video kept
+note: AI styling off (default; --ai to turn on): exact video
 flashcheck: 1 swings/s (limit 3) pass
 ```
 
@@ -24,7 +24,7 @@ python fw.py morph julia-rabbit --path "-0.12,0.75;-0.8,0.156" -o morph.mp4 --si
 
 ```text
 wrote morph.mp4, morph.json and 12 frames
-note: AI styling: no ComfyUI host reachable, exact video kept
+note: AI styling off (default; --ai to turn on): exact video
 flashcheck: 2 swings/s (limit 3) pass
 ```
 
@@ -33,20 +33,51 @@ flashcheck: 2 swings/s (limit 3) pass
 A closed path (`--circle re,im,r`, optional `--phase`) whose last frame wraps to the first, so the video loops without a seam.
 
 ```sh
-python fw.py loop julia-rabbit --circle 0,0,0.7885 -o loop.mp4 --size 160x90 --fps 12 --duration 1 --no-ai
+python fw.py loop julia-rabbit --circle 0,0,0.7885 -o loop.mp4 --size 160x90 --fps 12 --duration 1
 ```
 
 ```text
 wrote loop.mp4, loop.json and 12 frames
-note: AI styling off (--no-ai): exact video
+note: AI styling off (default; --ai to turn on): exact video
 flashcheck: 2 swings/s (limit 3) pass
 ```
 
 ## The AI styling pass
 
-On by default for `zoom`, `morph`, `loop` and `audio`; `--no-ai` turns it off. When a ComfyUI host in `FW_COMFY_HOSTS` answers (default the local ports 8188 and 8199), each exact frame goes through Z-Image Turbo img2img (Apache 2.0) at denoise 0.3 with one fixed seed. The added texture is smoothed over time so it does not flicker, and the result is written as `<out>_ai.mp4`, `<out>_ai_frames/` and `<out>_ai.json`, marked `interpreted` with the model, licence, denoise, seed and flicker.
+Off by default since 0.2.2: `zoom`, `morph`, `loop` and `audio` write the exact video only, which is the preferred output. Pass `--ai` to add a styled copy; `--no-ai` is still accepted and means the default.
 
-The exact frames and video are always kept. With no host the run stays exact and says so (the runs above set `FW_COMFY_HOSTS=""`). A host error records `ai_pass.status: failed` and keeps the exact video. A busy GPU is waited on in its queue for up to `FW_AI_TIMEOUT_S` seconds (default 1800).
+| Flag | Meaning |
+|---|---|
+| `--ai` | run the img2img pass after the exact render |
+| `--ai-prompt TEXT` | img2img prompt |
+| `--ai-denoise D` | denoise in (0, 1], default 0.3; checked before anything renders |
+| `--ai-seed N` | sampler seed, the same for every frame |
+
+When a ComfyUI host in `FW_COMFY_HOSTS` answers (default the local ports 8188 and 8199), each exact frame goes through Z-Image Turbo img2img (Apache 2.0) with one fixed seed. The added texture is smoothed over time so it does not flicker, and the result is written as `<out>_ai.mp4`, `<out>_ai_frames/` and `<out>_ai.json`, marked `interpreted` with the model, licence, prompt, denoise, seed and flicker.
+
+```sh
+python fw.py zoom seahorse --to-width 0.001 -o zai.mp4 --size 160x90 --fps 12 --duration 1 --ai --ai-prompt "stained glass" --ai-denoise 0.25 --ai-seed 7
+```
+
+With no host reachable (this run set `FW_COMFY_HOSTS=""`) the run stays exact and says so:
+
+```text
+wrote zai.mp4, zai.json and 12 frames
+note: AI styling: no ComfyUI host reachable, exact video kept
+flashcheck: 1 swings/s (limit 3) pass
+```
+
+A denoise outside the range stops the run before rendering (exit 1):
+
+```sh
+python fw.py zoom seahorse --to-width 0.001 -o bad.mp4 --ai --ai-denoise 1.5
+```
+
+```text
+--ai-denoise must be in (0, 1]
+```
+
+The exact frames and video are always kept. A host error records `ai_pass.status: failed` and keeps the exact video. A busy GPU is waited on in its queue for up to `FW_AI_TIMEOUT_S` seconds (default 1800).
 
 ## flashcheck
 
@@ -79,7 +110,7 @@ A music video from a song. Envelopes (bands, loudness, onsets, beats, chroma) co
 Options: `--preset julia-pulse|mandel-dive`, `--recipe R`, `--size`, `--fps`, `--duration`, `--intensity 0.6`, `--route auto|browser|numpy`, and the AI pass flags. Frames pass a flash limiter, then `flashcheck` (exit 4 on a failure), and ffmpeg muxes the song cut to the frame count. MP3 is refused unless `--allow-mp3`.
 
 ```sh
-python fw.py audio song.wav -o song.mp4 --size 160x90 --fps 12 --duration 2 --route numpy --no-ai
+python fw.py audio song.wav -o song.mp4 --size 160x90 --fps 12 --duration 2 --route numpy
 ```
 
 <!-- outputs: skip (the envelopes note names a local musicwright path; shortened here) -->
@@ -87,7 +118,7 @@ python fw.py audio song.wav -o song.mp4 --size 160x90 --fps 12 --duration 2 --ro
 wrote song.mp4, song.json and 24 frames
 note: envelopes: musicwright at <path>/mw.py has no usable envelopes command (...); internal fallback
 note: route: numpy
-note: AI styling off (--no-ai): exact video
+note: AI styling off (default; --ai to turn on): exact video
 flash limiter damped 0 frames; flashcheck: 1 swings/s (limit 3) pass
 ```
 
