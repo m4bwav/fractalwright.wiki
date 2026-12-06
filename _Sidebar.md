@@ -3,6 +3,9 @@
 Using it
 
 - [Getting started](Getting-Started)
+- [Install Python](Install-Python)
+- [Install ffmpeg](Install-Ffmpeg)
+- [Troubleshooting](Troubleshooting)
 - [Commands](Commands)
 - [Video and audio](Video-and-Audio)
 - [Explorer](Explorer)
