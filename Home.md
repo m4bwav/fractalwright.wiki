@@ -8,6 +8,7 @@ Version 0.11.0 covers stills and deep zooms (on the CPU, or on the GPU with doub
 
 - [Getting started](Getting-Started): install, check the setup, first render.
 - [Commands](Commands): stills, deep zoom, palettes, sheets, measuring and identifying.
+- [Command list](Command-List): every command of `fw.py` 0.15.4 with its options, from the tool's own help.
 - [Video and audio](Video-and-Audio): zoom, morph and loop videos, the AI styling pass, the flash check, music videos.
 - [Explorer](Explorer): the browser page, share links and the browser render route and GPU deep zoom.
 - [Generative](Generative): flames, L-systems, attractors, IFS, fractal interpolation, terrain.

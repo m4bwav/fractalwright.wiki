@@ -7,6 +7,7 @@ Using it
 - [Install ffmpeg](Install-Ffmpeg)
 - [Troubleshooting](Troubleshooting)
 - [Commands](Commands)
+- [Command list](Command-List)
 - [Video and audio](Video-and-Audio)
 - [Explorer](Explorer)
 - [Generative](Generative)
