@@ -1,6 +1,6 @@
 <!-- wikiwright commands: written from the tool's own help. Run the command again instead of editing. -->
 
-Every command of `fw.py` 0.15.4, printed from the tool's own help.
+Every command of `fw.py` 0.15.5, printed from the tool's own help.
 
 | command | what it does |
 |---|---|
