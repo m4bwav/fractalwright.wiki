@@ -13,7 +13,7 @@ Other agents can read `skills/fractalwright/SKILL.md` and run `scripts/fw.py` fr
 
 ## Needs
 
-[Python 3.9 or later and NumPy](Install-Python). Pillow is optional and lets `measure` read image files. Without NumPy a slow pure Python fallback renders small pictures. [ffmpeg](Install-Ffmpeg) is needed for video and audio. [Playwright](Install-Python#optional-playwright-for-3d-and-the-browser-route) with Edge or Chrome is needed for the explorer's browser route and for 3D. moderngl is reported by `doctor` but not used yet.
+[Python 3.9 or later and NumPy](Install-Python). Pillow is optional: `sheet` needs it, and `measure` and `identify` need it to read an image file. Without NumPy a slow pure Python fallback renders small pictures. [ffmpeg](Install-Ffmpeg) is needed for video and audio. [Playwright](Install-Python#optional-playwright-for-3d-and-the-browser-route) with Edge or Chrome is needed for the explorer's browser route and for 3D. moderngl is reported by `doctor` but not used yet.
 
 ## Check the setup
 

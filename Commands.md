@@ -17,7 +17,7 @@ python fw.py doctor
 ```text
 python      3.14.6                                   required (3.9+)
 numpy       2.5.2                                    core: render, measure (pure Python fallback for small renders)
-Pillow      12.3.0                                   optional: measure on image files (PNG writing is built in)
+Pillow      12.3.0                                   optional: sheet, and measure and identify on image files (PNG writing is built in)
 moderngl    missing                                  optional accelerator: float64 GLSL stills (not wired yet)
 browser     msedge                                   for the playwright route
 3d          browser route only                       fw.py 3d needs the playwright route above; no NumPy fallback for 3D

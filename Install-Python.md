@@ -58,7 +58,7 @@ That is from Windows 11 on 2026-12-06; Ubuntu 26.04 printed `Python 3.14.4` for 
 
 ## Add NumPy, and Pillow if you like
 
-NumPy does the rendering. Without it a slow pure Python fallback draws only small pictures. Pillow is optional and lets `measure` read image files. Install them with Python's own installer:
+NumPy does the rendering. Without it a slow pure Python fallback draws only small pictures. Pillow is optional: `sheet` needs it, and `measure` and `identify` need it to read an image file. Install them with Python's own installer:
 
 ```sh
 python -m pip install numpy pillow
@@ -83,7 +83,7 @@ From the plugin folder, `python scripts/fw.py doctor` prints one line per part. 
 ```text
 python      3.14.6                                   required (3.9+)
 numpy       2.5.2                                    core: render, measure (pure Python fallback for small renders)
-Pillow      12.3.0                                   optional: measure on image files (PNG writing is built in)
+Pillow      12.3.0                                   optional: sheet, and measure and identify on image files (PNG writing is built in)
 ```
 
 ## If something goes wrong

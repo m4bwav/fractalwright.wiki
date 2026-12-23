@@ -42,7 +42,7 @@ flashcheck: pass (flashing together: 0% general, 0% red of a 10-degree field, li
 
 ## loop
 
-A closed path (`--circle re,im,r`, optional `--phase`) whose last frame wraps to the first, so the video loops without a seam.
+A closed path (`--circle re,im,r`, optional `--phase`) whose last frame wraps to the first, so the video loops without a seam. A value may start with a minus (`--circle -0.75,0.1,0.02`). Versions before 0.15.4 on Python 3.13 or older need the equals sign for that: `--circle=-0.75,0.1,0.02`.
 
 ```sh
 python fw.py loop julia-rabbit --circle 0,0,0.7885 -o loop.mp4 --size 160x90 --fps 12 --duration 1
